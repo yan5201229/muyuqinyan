@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💕 我们的恋爱小窝</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #eef6ff 40%, #e3f2fd 100%);
+      color: #1a237e;
+      min-height: 100vh;
+      line-height: 1.6;
+      touch-action: manipulation;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== Scrollbar ===== */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #e3f2fd; }
+    ::-webkit-scrollbar-thumb { background: #90caf9; border-radius: 4px; }
+
+    /* ===== Container ===== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== Header / Nav ===== */
+    /* ===== Sidebar Layout ===== */
+    .app-layout {
+      display: flex; min-height: 100vh;
+    }
+    .sidebar {
+      width: 200px; flex-shrink: 0;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(30,136,229,0.10);
+      padding: 28px 16px;
+      position: fixed; top: 0; left: 0; bottom: 0;
+      z-index: 100;
+      display: flex; flex-direction: column;
+      box-shadow: 2px 0 20px rgba(30,136,229,0.06);
+    }
+    .sidebar .logo {
+      font-size: 1.3rem; font-weight: 700;
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      padding: 12px 0 20px;
+      border-bottom: 1px solid rgba(30,136,229,0.10);
+      margin-bottom: 16px;
+    }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-nav a {
+      padding: 12px 16px; border-radius: 12px;
+      font-size: 0.95rem; font-weight: 500;
+      color: #283593; transition: all 0.2s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sidebar-nav a:hover {
+      background: rgba(30,136,229,0.08);
+    }
+    .sidebar-nav a.active {
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      color: #fff;
+    }
+    .main-content {
+      margin-left: 200px; flex: 1;
+      padding: 40px 32px 60px;
+      min-height: 100vh;
+    }
+    section { padding: 20px 0; }
+
+    /* ===== Section Common ===== */
+    section { padding: 20px 0; }
+    .section-title {
+      text-align: center; font-size: 2rem; margin-bottom: 12px;
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-sub {
+      text-align: center; color: #5c6bc0; margin-bottom: 40px; font-size: 1rem;
+    }
+
+    /* ===== Hero / Day Counter ===== */
+    #home {
+      min-height: calc(100vh - 80px);
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 50% 0%, #eef6ff 0%, transparent 70%);
+    }
+    .hero {
+      text-align: center; max-width: 700px;
+    }
+    .hero h1 {
+      font-size: 2.6rem; margin-bottom: 8px;
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle {
+      font-size: 1.1rem; color: #5c6bc0; margin-bottom: 20px;
+    }
+    .hero .heart-big {
+      font-size: 3rem; display: block; margin-bottom: 10px;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.20); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      56% { transform: scale(1); }
+    }
+    .date-setup {
+      display: flex; gap: 12px; align-items: center; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 30px;
+    }
+    .date-setup label { font-weight: 500; color: #283593; }
+    .date-setup input[type="date"] {
+      padding: 8px 16px; border: 2px solid #bbdefb; border-radius: 10px;
+      font-size: 1rem; background: #fff; color: #1a237e; outline: none;
+      transition: border-color 0.3s;
+    }
+    .date-setup input[type="date"]:focus { border-color: #1e88e5; }
+    .btn {
+      padding: 8px 24px; border: none; border-radius: 20px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: all 0.25s;
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      color: #fff;
+    }
+    .btn:hover { transform: scale(1.04); box-shadow: 0 4px 15px rgba(30,136,229,0.3); }
+    .btn-outline {
+      background: transparent; border: 2px solid #1e88e5; color: #1e88e5;
+    }
+    .btn-outline:hover { background: #1e88e5; color: #fff; }
+    .btn-sm { padding: 5px 14px; font-size: 0.8rem; }
+    .btn-danger { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+    .btn-danger:hover { box-shadow: 0 4px 15px rgba(231,76,60,0.3); }
+
+    .counter-display {
+      display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;
+      margin: 30px 0 20px;
+    }
+    .counter-item {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 20px; padding: 24px 36px; min-width: 140px;
+      box-shadow: 0 4px 25px rgba(30,136,229,0.10);
+    }
+    .counter-item .num {
+      font-size: 3rem; font-weight: 800;
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+    .counter-item .label { font-size: 0.95rem; color: #5c6bc0; }
+    .counter-total {
+      font-size: 1.2rem; color: #283593;
+      background: rgba(255,255,255,0.6);
+      border-radius: 12px; padding: 12px 28px; display: inline-block;
+    }
+    .couple-name-input {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .couple-name-input input {
+      padding: 8px 16px; border: 2px solid #bbdefb; border-radius: 10px;
+      font-size: 0.95rem; background: #fff; color: #1a237e; outline: none;
+      width: 140px; text-align: center;
+    }
+    .couple-name-input input:focus { border-color: #1e88e5; }
+
+    /* ===== Photo Gallery ===== */
+    .gallery-controls {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .gallery-controls input, .gallery-controls textarea {
+      padding: 8px 14px; border: 2px solid #bbdefb; border-radius: 10px;
+      font-size: 0.9rem; background: #fff; color: #1a237e; outline: none;
+    }
+    .gallery-controls input:focus, .gallery-controls textarea:focus { border-color: #1e88e5; }
+    .gallery-controls input[type="file"] { display: none; }
+    .file-label {
+      cursor: pointer;
+      padding: 8px 20px; border-radius: 20px;
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      color: #fff; font-weight: 600; font-size: 0.9rem;
+      transition: all 0.25s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .file-label:hover { transform: scale(1.04); box-shadow: 0 4px 15px rgba(30,136,229,0.3); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .gallery-grid.empty {
+      display: flex; justify-content: center; align-items: center;
+      min-height: 200px;
+    }
+    .gallery-grid .empty-msg {
+      color: #7986cb; font-size: 1.1rem; text-align: center;
+    }
+    .photo-card {
+      background: #fff; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(30,136,229,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; aspect-ratio: 1;
+    }
+    .photo-card:hover { transform: scale(1.03); box-shadow: 0 4px 16px rgba(30,136,229,0.15); }
+    .photo-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .photo-card .caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.6));
+      color: #fff; padding: 20px 10px 8px; font-size: 0.8rem;
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .photo-card:hover .caption { opacity: 1; }
+    .photo-card .caption .date {
+      font-size: 0.65rem; opacity: 0.8; margin-top: 2px;
+    }
+    .photo-card .del-btn {
+      position: absolute; top: 6px; right: 6px;
+      background: rgba(0,0,0,0.5); color: #fff; border: none;
+      width: 26px; height: 26px; border-radius: 50%;
+      cursor: pointer; font-size: 0.9rem; line-height: 1;
+      transition: background 0.2s; z-index: 2;
+    }
+    .photo-card .del-btn:hover { background: rgba(231,76,60,0.85); }
+    /* Storage bar */
+    .storage-bar-wrap {
+      max-width: 400px; margin: 10px auto 0; text-align: center;
+    }
+    .storage-bar-wrap .bar-bg {
+      height: 4px; background: rgba(30,136,229,0.12); border-radius: 2px; overflow: hidden;
+    }
+    .storage-bar-wrap .bar-fill {
+      height: 100%; background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      border-radius: 2px; transition: width 0.3s;
+    }
+    .storage-bar-wrap .bar-text {
+      font-size: 0.7rem; color: #7986cb; margin-top: 4px;
+    }
+
+    /* ===== Love Diary ===== */
+    .diary-form {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 20px; padding: 30px; max-width: 600px; margin: 0 auto 40px;
+      box-shadow: 0 4px 20px rgba(30,136,229,0.06);
+    }
+    .diary-form h3 { margin-bottom: 16px; color: #283593; }
+    .diary-form .form-group { margin-bottom: 14px; }
+    .diary-form label { display: block; font-weight: 500; margin-bottom: 4px; color: #283593; font-size: 0.9rem; }
+    .diary-form input, .diary-form textarea, .diary-form select {
+      width: 100%; padding: 10px 14px; border: 2px solid #bbdefb; border-radius: 10px;
+      font-size: 0.95rem; background: #fff; color: #1a237e; outline: none;
+      font-family: inherit; transition: border-color 0.3s;
+    }
+    .diary-form input:focus, .diary-form textarea:focus, .diary-form select:focus { border-color: #1e88e5; }
+    .diary-form textarea { min-height: 100px; resize: vertical; }
+    .diary-form .btn { width: 100%; margin-top: 6px; }
+
+    .timeline {
+      position: relative; max-width: 700px; margin: 0 auto;
+    }
+    .timeline::before {
+      content: ''; position: absolute; left: 28px; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, #bbdefb, #1e88e5, #bbdefb);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      background: #fff; border-radius: 16px; padding: 20px 24px 20px 64px;
+      margin-bottom: 20px; position: relative;
+      box-shadow: 0 4px 20px rgba(30,136,229,0.06);
+      transition: transform 0.2s;
+    }
+    .timeline-item:hover { transform: translateX(4px); }
+    .timeline-item::before {
+      content: '💙'; position: absolute; left: 12px; top: 20px;
+      font-size: 1.3rem; line-height: 1; z-index: 1;
+    }
+    .timeline-item .entry-date { font-size: 0.8rem; color: #7986cb; }
+    .timeline-item .entry-mood { font-size: 0.9rem; }
+    .timeline-item .entry-title {
+      font-size: 1.15rem; font-weight: 700; margin: 4px 0 6px; color: #1a237e;
+    }
+    .timeline-item .entry-content {
+      color: #3949ab; font-size: 0.95rem; white-space: pre-wrap;
+    }
+    .timeline-item .entry-actions {
+      margin-top: 10px; display: flex; gap: 8px;
+    }
+    .diary-empty {
+      text-align: center; color: #7986cb; padding: 40px 0; font-size: 1.1rem;
+    }
+
+
+    /* ===== Lightbox ===== */
+    .lightbox {
+      display: none; position: fixed; z-index: 999;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      align-items: center; justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img {
+      max-width: 90vw; max-height: 85vh;
+      object-fit: contain; border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: absolute; top: 16px; right: 20px;
+      font-size: 2rem; color: #fff; cursor: pointer; z-index: 2;
+    }
+    .lightbox-prev, .lightbox-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      font-size: 3rem; color: #fff; cursor: pointer;
+      opacity: 0.5; padding: 20px 10px; user-select: none; z-index: 2;
+    }
+    .lightbox-prev:hover, .lightbox-next:hover { opacity: 1; }
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+    .lightbox-caption {
+      position: absolute; bottom: 20px; left: 0; right: 0;
+      text-align: center; color: #fff; font-size: 0.9rem; padding: 10px;
+    }
+
+    footer {
+      text-align: center; padding: 30px 20px;
+      color: #7986cb; font-size: 0.9rem;
+      border-top: 1px solid rgba(30,136,229,0.10);
+    }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: rgba(90,45,60,0.9); color: #fff; padding: 12px 28px;
+      border-radius: 30px; font-size: 0.9rem; z-index: 999;
+      opacity: 0; transition: opacity 0.4s; pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+    .toast.show { opacity: 1; }
+
+    /* ===== Modal ===== */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 200; display: none; align-items: center; justify-content: center;
+      padding: 20px; backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 20px; padding: 30px; max-width: 500px;
+      width: 100%; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .modal h3 { margin-bottom: 16px; color: #1a237e; }
+    .modal .form-group { margin-bottom: 14px; }
+    .modal label { display: block; font-weight: 500; margin-bottom: 4px; color: #283593; font-size: 0.9rem; }
+    .modal input, .modal textarea, .modal select {
+      width: 100%; padding: 10px 14px; border: 2px solid #bbdefb; border-radius: 10px;
+      font-size: 0.95rem; color: #1a237e; outline: none; font-family: inherit;
+    }
+    .modal input:focus, .modal textarea:focus { border-color: #1e88e5; }
+    .modal textarea { min-height: 80px; resize: vertical; }
+    .modal .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .modal .modal-actions .btn { flex: 1; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 720px) {
+      .sidebar { width: 64px; padding: 12px 6px; align-items: center; }
+      .sidebar .logo { font-size: 0; padding: 6px 0 10px; }
+      .sidebar .logo::before { content: '💕'; font-size: 1.3rem; }
+      .sidebar-nav a { padding: 10px 6px; font-size: 0; gap: 2px; justify-content: center; flex-direction: column; border-radius: 10px; }
+      .sidebar-nav a span { display: none; }
+      .sidebar-nav a::after { content: attr(data-label); font-size: 0.5rem; display: block; margin-top: 1px; }
+      .main-content { margin-left: 64px; padding: 14px 10px 40px; }
+      section { padding: 60px 0 40px; }
+      #home { min-height: calc(100vh - 40px); }
+      .hero h1 { font-size: 1.5rem; }
+      .hero .subtitle { font-size: 0.9rem; }
+      .counter-item { padding: 12px 16px; min-width: 80px; }
+      .counter-item .num { font-size: 1.8rem; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+      .photo-card { border-radius: 8px; }
+      .photo-card .caption { opacity: 1; padding: 14px 6px 5px; font-size: 0.65rem; }
+      .timeline::before { left: 14px; }
+      .timeline-item { padding: 12px 12px 12px 44px; }
+      .timeline-item::before { left: 4px; font-size: 1rem; }
+      .section-title { font-size: 1.3rem; }
+      .section-sub { font-size: 0.8rem; margin-bottom: 20px; }
+      .date-setup { flex-direction: column; gap: 8px; }
+      .date-setup input[type="date"] { font-size: 0.85rem; }
+      .couple-name-input { flex-direction: column; align-items: center; }
+      .couple-name-input input { width: 120px; }
+      .diary-form { padding: 18px; }
+      .diary-form input, .diary-form textarea { font-size: 0.85rem; }
+      .gallery-controls { gap: 6px; }
+      .file-label { padding: 6px 12px; font-size: 0.75rem; }
+      .btn { font-size: 0.8rem; padding: 6px 16px; }
+      .modal { padding: 18px; }
+      /* 手机 lightbox 优化 */
+      .lightbox-prev, .lightbox-next { font-size: 2.5rem; padding: 30px 6px; }
+      .lightbox-prev { left: 2px; }
+      .lightbox-next { right: 2px; }
+      .lightbox-img { max-width: 96vw; max-height: 70vh; }
+      .lightbox-close { font-size: 1.8rem; top: 10px; right: 14px; }
+    }
+    @media (max-width: 400px) {
+      .counter-display { gap: 8px; }
+      .counter-item { padding: 10px 12px; min-width: 70px; }
+      .counter-item .num { font-size: 1.4rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .storage-bar-wrap .bar-text { font-size: 0.6rem; }
+    }
+
+    /* ===== Floating hearts ===== */
+    .floating-hearts {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .floating-hearts span {
+      position: absolute; bottom: -40px; font-size: 1rem;
+      animation: floatUp linear infinite; opacity: 0.15;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+      100% { transform: translateY(-110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Floating Hearts BG ===== -->
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<div class="app-layout">
+
+<!-- ===== Sidebar ===== -->
+<div class="sidebar">
+  <div class="logo">💕 恋爱小窝</div>
+  <div class="sidebar-nav">
+    <a href="#" class="active" onclick="switchSec('home');return false" data-label="纪念日">❤️ <span>纪念日</span></a>
+    <a href="#" onclick="switchSec('gallery');return false" data-label="照片">📸 <span>照片墙</span></a>
+    <a href="#" onclick="switchSec('diary');return false" data-label="日志">📖 <span>恋爱日志</span></a>
+  </div>
+</div>
+
+<!-- ===== Main Content ===== -->
+<div class="main-content">
+
+<!-- ===== Hero / Day Counter ===== -->
+<section id="home">
+  <div class="hero container">
+    <span class="heart-big">💙</span>
+    <h1 id="greeting">我们的恋爱旅程</h1>
+    <p class="subtitle" id="subGreeting">每一天都是最珍贵的回忆</p>
+
+    <div class="couple-name-input">
+      <input type="text" id="name1" placeholder="你的名字" maxlength="10" />
+      <span style="color:#1e88e5;font-size:1.4rem;line-height:2.4">❤️</span>
+      <input type="text" id="name2" placeholder="TA的名字" maxlength="10" />
+      <button class="btn btn-sm" onclick="saveNames()">💕 保存</button>
+    </div>
+
+    <div class="date-setup">
+      <label>📅 我们在一起的日子：</label>
+      <input type="date" id="startDate" />
+      <button class="btn" onclick="setStartDate()">💖 开始纪念</button>
+    </div>
+
+    <div id="counterArea" style="display:none;">
+      <div class="counter-display">
+        <div class="counter-item"><div class="num" id="years">0</div><div class="label">年</div></div>
+        <div class="counter-item"><div class="num" id="months">0</div><div class="label">个月</div></div>
+        <div class="counter-item"><div class="num" id="days">0</div><div class="label">天</div></div>
+      </div>
+      <div class="counter-total" id="totalDays">💕 已经相爱 0 天</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Photo Gallery ===== -->
+<section id="gallery" style="display:none">
+  <div class="container">
+    <h2 class="section-title">📸 我们的照片</h2>
+    <p class="section-sub">记录每一个甜蜜瞬间</p>
+
+    <div class="gallery-controls">
+      <label class="file-label">
+        📤 上传照片
+        <input type="file" id="photoUpload" accept="image/*" multiple />
+      </label>
+      <button class="btn btn-sm btn-outline" onclick="showAddUrlModal()">🔗 添加链接</button>
+      <button class="btn btn-sm btn-outline" onclick="clearAllPhotos()">🗑 清空</button>
+    </div>
+    <div class="storage-bar-wrap" id="storageBar">
+      <div class="bar-bg"><div class="bar-fill" id="storageFill" style="width:0%"></div></div>
+      <div class="bar-text" id="storageText">💾 存储空间使用中</div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="empty-msg">💕 还没有照片，上传一张吧</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Love Diary ===== -->
+<section id="diary" style="display:none">
+  <div class="container">
+    <h2 class="section-title">📖 恋爱日志</h2>
+    <p class="section-sub">写下属于我们的故事</p>
+
+    <div class="diary-form">
+      <h3>✏️ 写一篇日记</h3>
+      <div class="form-group">
+        <label>📅 日期</label>
+        <input type="date" id="diaryDate" />
+      </div>
+      <div class="form-group">
+        <label>😊 心情</label>
+        <select id="diaryMood">
+          <option value="💖">💖 超开心</option>
+          <option value="😊">😊 开心</option>
+          <option value="😌">😌 平淡但幸福</option>
+          <option value="🥰">🥰 心动</option>
+          <option value="😢">😢 小难过</option>
+          <option value="😤">😤 闹别扭</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>📝 标题</label>
+        <input type="text" id="diaryTitle" placeholder="给今天取个名字…" maxlength="60" />
+      </div>
+      <div class="form-group">
+        <label>📄 内容</label>
+        <textarea id="diaryContent" placeholder="今天发生了什么美好的事？"></textarea>
+      </div>
+      <button class="btn" onclick="addDiaryEntry()">💕 保存日记</button>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="diary-empty">📝 还没有日记，写第一篇吧</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.main-content -->
+</div><!-- /.app-layout -->
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    💕 用爱打造 &middot; 每一天都是情人节
+  </div>
+</footer>
+
+<!-- ===== Modal: Add Photo URL ===== -->
+<div class="modal-overlay" id="urlModal">
+  <div class="modal">
+    <h3>🔗 添加图片链接</h3>
+    <div class="form-group">
+      <label>图片 URL</label>
+      <input type="url" id="photoUrlInput" placeholder="https://example.com/photo.jpg" />
+    </div>
+    <div class="form-group">
+      <label>描述（可选）</label>
+      <input type="text" id="photoUrlCaption" placeholder="这张照片的故事…" maxlength="60" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="addPhotoByUrl()">✅ 添加</button>
+      <button class="btn btn-outline" onclick="closeUrlModal()">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modal: Edit Diary ===== -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>✏️ 编辑日记</h3>
+    <div class="form-group">
+      <label>📅 日期</label>
+      <input type="date" id="editDiaryDate" />
+    </div>
+    <div class="form-group">
+      <label>😊 心情</label>
+      <select id="editDiaryMood">
+        <option value="💖">💖 超开心</option>
+        <option value="😊">😊 开心</option>
+        <option value="😌">😌 平淡但幸福</option>
+        <option value="🥰">🥰 心动</option>
+        <option value="😢">😢 小难过</option>
+        <option value="😤">😤 闹别扭</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>📝 标题</label>
+      <input type="text" id="editDiaryTitle" maxlength="60" />
+    </div>
+    <div class="form-group">
+      <label>📄 内容</label>
+      <textarea id="editDiaryContent"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveEditEntry()">💾 保存</button>
+      <button class="btn btn-outline" onclick="closeEditModal()">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+  <span class="lightbox-prev" onclick="prevPhoto(event)">‹</span>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+  <span class="lightbox-next" onclick="nextPhoto(event)">›</span>
+</div>
+
+<script>
+/* ============================================================
+   JavaScript - 恋爱小窝
+   ============================================================ */
+
+// ---- Toast ----
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ---- Floating Hearts ----
+(function initHearts() {
+  const c = document.getElementById('heartsContainer');
+  const hearts = ['💙','💎','💕','💗','💓','🌊','💫'];
+  for (let i = 0; i < 18; i++) {
+    const span = document.createElement('span');
+    span.textContent = hearts[i % hearts.length];
+    span.style.left = (Math.random() * 100) + '%';
+    span.style.fontSize = (0.7 + Math.random() * 1.2) + 'rem';
+    span.style.animationDuration = (10 + Math.random() * 18) + 's';
+    span.style.animationDelay = (Math.random() * 20) + 's';
+    c.appendChild(span);
+  }
+})();
+
+// =============================================================
+// 1. DAY COUNTER
+// =============================================================
+function saveNames() {
+  const n1 = document.getElementById('name1').value.trim();
+  const n2 = document.getElementById('name2').value.trim();
+  if (n1 && n2) {
+    localStorage.setItem('love_name1', n1);
+    localStorage.setItem('love_name2', n2);
+    updateGreeting();
+    showToast('💕 名字已保存！');
+  } else {
+    showToast('请填写两个人的名字 💕');
+  }
+}
+
+function updateGreeting() {
+  const n1 = localStorage.getItem('love_name1');
+  const n2 = localStorage.getItem('love_name2');
+  const h1 = document.getElementById('greeting');
+  const sub = document.getElementById('subGreeting');
+  if (n1 && n2) {
+    h1.textContent = `${n1} ❤️ ${n2}`;
+    sub.textContent = '我们的恋爱旅程';
+  } else {
+    h1.textContent = '我们的恋爱旅程';
+    sub.textContent = '每一天都是最珍贵的回忆';
+  }
+}
+
+function loadNames() {
+  const n1 = localStorage.getItem('love_name1');
+  const n2 = localStorage.getItem('love_name2');
+  if (n1) document.getElementById('name1').value = n1;
+  if (n2) document.getElementById('name2').value = n2;
+  updateGreeting();
+}
+
+function setStartDate() {
+  const val = document.getElementById('startDate').value;
+  if (!val) { showToast('请选择日期 💕'); return; }
+  localStorage.setItem('love_startDate', val);
+  document.getElementById('counterArea').style.display = 'block';
+  showToast('💖 纪念日开始！');
+  updateCounter();
+}
+
+function loadStartDate() {
+  const val = localStorage.getItem('love_startDate');
+  if (val) {
+    document.getElementById('startDate').value = val;
+    document.getElementById('counterArea').style.display = 'block';
+    updateCounter();
+  }
+}
+
+function updateCounter() {
+  const val = localStorage.getItem('love_startDate');
+  if (!val) return;
+  const start = new Date(val + 'T00:00:00');
+  const now = new Date();
+  // Reset time to avoid timezone issues
+  start.setHours(0,0,0,0);
+  now.setHours(0,0,0,0);
+  const diffMs = now - start;
+  if (diffMs < 0) { showToast('未来的日期？我们还没到呢 🕰️'); return; }
+
+  const totalDays = Math.floor(diffMs / (1000*60*60*24));
+  document.getElementById('totalDays').textContent = `💕 已经相爱 ${totalDays} 天`;
+
+  // Years, Months, Days
+  let y = now.getFullYear() - start.getFullYear();
+  let m = now.getMonth() - start.getMonth();
+  let d = now.getDate() - start.getDate();
+  if (d < 0) { m--; const prev = new Date(now.getFullYear(), now.getMonth(), 0); d += prev.getDate(); }
+  if (m < 0) { y--; m += 12; }
+
+  document.getElementById('years').textContent = y;
+  document.getElementById('months').textContent = m;
+  document.getElementById('days').textContent = d;
+
+  // Update every 60 seconds
+  clearTimeout(window._counterTimer);
+  window._counterTimer = setTimeout(updateCounter, 60000);
+}
+
+// =============================================================
+// =============================================================
+// 2. PHOTO GALLERY — IndexedDB（海量存储，1000+ 张）
+// =============================================================
+const DB_NAME = 'LovePhotos';
+const STORE_NAME = 'photos';
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+      }
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e.target.error);
+  });
+}
+
+async function getPhotos() {
+  try {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.getAll();
+      req.onsuccess = () => { db.close(); resolve(req.result || []); };
+      req.onerror = () => { db.close(); reject(req.error); };
+    });
+  } catch { return []; }
+}
+
+async function savePhotos(photos) {
+  try {
+    const db = await openDB();
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    store.clear();
+    for (const p of photos) store.add(p);
+    return new Promise((resolve, reject) => {
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  } catch {}
+}
+
+async function countPhotos() {
+  try {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).count();
+      req.onsuccess = () => { db.close(); resolve(req.result); };
+      req.onerror = () => { db.close(); reject(req.error); };
+    });
+  } catch { return 0; }
+}
+
+async function estimateDBSize() {
+  try {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.getAll();
+      req.onsuccess = () => {
+        db.close();
+        const pics = req.result || [];
+        let total = 0;
+        for (const p of pics) total += (p.src ? p.src.length : 0);
+        resolve({ count: pics.length, chars: total, mb: total / (1024 * 1024) });
+      };
+      req.onerror = () => { db.close(); resolve({ count: 0, chars: 0, mb: 0 }); };
+    });
+  } catch { return { count: 0, chars: 0, mb: 0 }; }
+}
+
+async function migrateOldPhotos() {
+  let old;
+  try { old = JSON.parse(localStorage.getItem('love_photos')) || []; } catch { old = []; }
+  if (old.length === 0) return false;
+  const db = await openDB();
+  const tx = db.transaction(STORE_NAME, 'readwrite');
+  const store = tx.objectStore(STORE_NAME);
+  store.clear();
+  for (const p of old) store.add(p);
+  return new Promise(resolve => {
+    tx.oncomplete = () => { localStorage.removeItem('love_photos'); db.close(); resolve(true); };
+    tx.onerror = () => { db.close(); resolve(false); };
+  });
+}
+
+async function updateStorageBar() {
+  const info = await estimateDBSize();
+  document.getElementById('storageFill').style.width = '100%';
+  document.getElementById('storageText').textContent =
+    `📸 ${info.count} 张照片 · 共 ${info.mb.toFixed(1)}MB · 可存 1000+ 张`;
+}
+
+function compressImage(file, maxW, quality) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxW || h > maxW) {
+          const ratio = Math.min(maxW / w, maxW / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality || 0.7));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  const photos = await getPhotos();
+  if (photos.length === 0) {
+    grid.className = 'gallery-grid empty';
+    grid.innerHTML = '<div class="empty-msg">💕 还没有照片，上传一张吧</div>';
+    await updateStorageBar();
+    return;
+  }
+  grid.className = 'gallery-grid';
+  grid.innerHTML = photos.map((p, i) => `
+    <div class="photo-card" onclick="openLightbox(${i})">
+      <img src="${p.src}" alt="${p.caption || '照片'}" loading="lazy" />
+      <div class="caption">
+        ${p.caption || '📸 甜蜜瞬间'}
+        <div class="date">${p.date || ''}</div>
+      </div>
+      <button class="del-btn" onclick="event.stopPropagation();deletePhoto(${i})" title="删除">✕</button>
+    </div>
+  `).join('');
+}
+
+// ===== Lightbox =====
+function openLightbox(index) {
+  getPhotos().then(photos => {
+    if (!photos[index]) return;
+    window._lbPhotos = photos;
+    window._lbIndex = index;
+    document.getElementById('lightboxImg').src = photos[index].src;
+    document.getElementById('lightboxCaption').textContent =
+      photos[index].caption || '📸 ' + (photos[index].date || '');
+    document.getElementById('lightbox').classList.add('open');
+  });
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightboxImg').src = '';
+}
+
+function prevPhoto(e) { if (e) e.stopPropagation(); navigateLightbox(-1); }
+function nextPhoto(e) { if (e) e.stopPropagation(); navigateLightbox(1); }
+
+function navigateLightbox(dir) {
+  const photos = window._lbPhotos || [];
+  if (photos.length === 0) return;
+  window._lbIndex = (window._lbIndex + dir + photos.length) % photos.length;
+  const p = photos[window._lbIndex];
+  document.getElementById('lightboxImg').src = p.src;
+  document.getElementById('lightboxCaption').textContent =
+    p.caption || '📸 ' + (p.date || '');
+}
+
+// 键盘左右键 + 触摸滑动
+let touchStartX = 0;
+document.getElementById('lightbox').addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+});
+document.getElementById('lightbox').addEventListener('touchend', e => {
+  const diff = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(diff) > 50) {
+    if (diff > 0) navigateLightbox(-1);
+    else navigateLightbox(1);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  if (e.key === 'ArrowRight') navigateLightbox(1);
+});
+
+document.getElementById('photoUpload').addEventListener('change', async function(e) {
+  const files = Array.from(e.target.files);
+  if (files.length === 0) return;
+  showToast(`📸 正在处理 ${files.length} 张照片…`);
+  const photos = await getPhotos();
+  let success = 0;
+  for (const file of files) {
+    try {
+      const dataUrl = await compressImage(file, 1200, 0.7);
+      photos.push({ src: dataUrl, caption: '', date: new Date().toLocaleDateString('zh-CN') });
+      success++;
+    } catch {}
+  }
+  await savePhotos(photos);
+  await renderGallery();
+  if (success > 0) showToast(`📸 ${success} 张照片添加成功！`);
+  if (success === 1) {
+    const p2 = await getPhotos();
+    const cap = prompt('给这张照片写个描述吧（可选）：')?.trim();
+    if (cap) { p2[p2.length - 1].caption = cap; await savePhotos(p2); await renderGallery(); }
+  }
+  this.value = '';
+});
+
+async function deletePhoto(index) {
+  if (!confirm('确定删除这张照片吗？')) return;
+  const photos = await getPhotos();
+  photos.splice(index, 1);
+  await savePhotos(photos);
+  await renderGallery();
+  showToast('已删除');
+}
+
+async function clearAllPhotos() {
+  const photos = await getPhotos();
+  if (photos.length === 0) { showToast('还没有照片呢 💕'); return; }
+  if (!confirm('确定清空所有照片吗？此操作不可恢复！')) return;
+  await savePhotos([]);
+  await renderGallery();
+  showToast('已清空所有照片');
+}
+
+function showAddUrlModal() {
+  document.getElementById('photoUrlInput').value = '';
+  document.getElementById('photoUrlCaption').value = '';
+  document.getElementById('urlModal').classList.add('open');
+}
+function closeUrlModal() { document.getElementById('urlModal').classList.remove('open'); }
+
+async function addPhotoByUrl() {
+  const url = document.getElementById('photoUrlInput').value.trim();
+  if (!url) { showToast('请填写图片链接'); return; }
+  const caption = document.getElementById('photoUrlCaption').value.trim();
+  const photos = await getPhotos();
+  photos.push({ src: url, caption: caption || '', date: new Date().toLocaleDateString('zh-CN') });
+  await savePhotos(photos);
+  await renderGallery();
+  closeUrlModal();
+  showToast('📸 图片添加成功！');
+}
+
+// =============================================================
+// 3. LOVE DIARY
+// =============================================================
+function getDiary() {
+  try { return JSON.parse(localStorage.getItem('love_diary')) || []; } catch { return []; }
+}
+function saveDiary(arr) {
+  localStorage.setItem('love_diary', JSON.stringify(arr));
+}
+
+function renderDiary() {
+  const tl = document.getElementById('timeline');
+  const entries = getDiary();
+  if (entries.length === 0) {
+    tl.innerHTML = '<div class="diary-empty">📝 还没有日记，写第一篇吧</div>';
+    return;
+  }
+  // Show newest first
+  const sorted = [...entries].reverse();
+  tl.innerHTML = sorted.map((e, idx) => {
+    const realIndex = entries.length - 1 - idx;
+    return `
+      <div class="timeline-item">
+        <div class="entry-date">${e.date} &middot; <span class="entry-mood">${e.mood}</span></div>
+        <div class="entry-title">${e.title || '无题'}</div>
+        <div class="entry-content">${escapeHtml(e.content)}</div>
+        <div class="entry-actions">
+          <button class="btn btn-sm btn-outline" onclick="editEntry(${realIndex})">✏️ 编辑</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteEntry(${realIndex})">🗑 删除</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function addDiaryEntry() {
+  const date = document.getElementById('diaryDate').value;
+  const mood = document.getElementById('diaryMood').value;
+  const title = document.getElementById('diaryTitle').value.trim();
+  const content = document.getElementById('diaryContent').value.trim();
+  if (!date) { showToast('请选择日期 📅'); return; }
+  if (!content) { showToast('写点内容吧 📝'); return; }
+  const entries = getDiary();
+  entries.push({ date, mood, title: title || '无题', content });
+  saveDiary(entries);
+  renderDiary();
+  // Clear form
+  document.getElementById('diaryDate').value = '';
+  document.getElementById('diaryTitle').value = '';
+  document.getElementById('diaryContent').value = '';
+  showToast('📖 日记已保存！');
+}
+
+function deleteEntry(index) {
+  if (!confirm('确定删除这篇日记吗？')) return;
+  const entries = getDiary();
+  entries.splice(index, 1);
+  saveDiary(entries);
+  renderDiary();
+  showToast('已删除');
+}
+
+// Edit entry
+let editingIndex = -1;
+function editEntry(index) {
+  editingIndex = index;
+  const entries = getDiary();
+  const e = entries[index];
+  document.getElementById('editDiaryDate').value = e.date;
+  document.getElementById('editDiaryMood').value = e.mood;
+  document.getElementById('editDiaryTitle').value = e.title === '无题' ? '' : e.title;
+  document.getElementById('editDiaryContent').value = e.content;
+  document.getElementById('editModal').classList.add('open');
+}
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('open');
+  editingIndex = -1;
+}
+function saveEditEntry() {
+  if (editingIndex < 0) return;
+  const entries = getDiary();
+  entries[editingIndex] = {
+    date: document.getElementById('editDiaryDate').value,
+    mood: document.getElementById('editDiaryMood').value,
+    title: document.getElementById('editDiaryTitle').value.trim() || '无题',
+    content: document.getElementById('editDiaryContent').value.trim()
+  };
+  saveDiary(entries);
+  renderDiary();
+  closeEditModal();
+  showToast('💾 日记已更新！');
+}
+
+// =============================================================
+// 5. 侧边栏切换
+// =============================================================
+function switchSec(id) {
+  // 隐藏所有 section
+  var sections = document.querySelectorAll('section');
+  for (var i = 0; i < sections.length; i++) {
+    sections[i].style.display = 'none';
+  }
+  // 显示目标 section
+  document.getElementById(id).style.display = 'block';
+  // 取消所有导航高亮
+  var navs = document.querySelectorAll('.sidebar-nav a');
+  for (var j = 0; j < navs.length; j++) {
+    navs[j].classList.remove('active');
+  }
+  // 高亮当前导航
+  if (id === 'home') {
+    document.querySelector('.sidebar-nav a[data-label="纪念日"]').classList.add('active');
+  } else if (id === 'gallery') {
+    document.querySelector('.sidebar-nav a[data-label="照片"]').classList.add('active');
+    renderGallery();
+  } else if (id === 'diary') {
+    document.querySelector('.sidebar-nav a[data-label="日志"]').classList.add('active');
+    renderDiary();
+  }
+}
+
+// =============================================================
+// 6. INIT
+// =============================================================
+// Set today's date for diary default
+document.getElementById('diaryDate').value = new Date().toISOString().split('T')[0];
+
+// Set default start date to today if not set (just for the input default)
+const todayStr = new Date().toISOString().split('T')[0];
+document.getElementById('startDate').max = todayStr;
+
+// 迁移 localStorage 旧照片到 IndexedDB
+migrateOldPhotos().then(migrated => {
+  if (migrated) showToast('📸 旧照片已迁移完成！');
+});
+
+loadNames();
+loadStartDate();
+renderGallery();
+renderDiary();
+
+// Update counter every minute
+setInterval(updateCounter, 60000);
+
+console.log('💕 恋爱小窝已加载，祝你们幸福！');
+</script>
+</body>
+</html>
